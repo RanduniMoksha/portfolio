@@ -28,17 +28,17 @@ export default function Hero() {
   return (
     <MotionConfig reducedMotion="user">
     <section id="home" className="scroll-mt-20">
-      <div className="relative flex flex-col overflow-hidden bg-[#0b0b1f] md:min-h-[calc(100svh-4rem)] md:justify-center">
+      <div className="relative flex flex-col overflow-hidden bg-[#0b0b1f] md:min-h-[100svh] md:justify-center">
         {/* background blocks */}
 
         {/* heading and buttons */}
         <motion.div variants={container} initial="hidden" animate="visible" className="relative z-10 px-6 py-12 md:pl-[8%]">
-          <motion.h1 variants={item} className={`${poppins.className} text-[clamp(2.4rem,5.4vw,6.5rem)] font-extrabold leading-[1.15] tracking-tight`}>
+          <motion.h1 variants={item} className={`${poppins.className} text-[clamp(2.5rem,5.55vw,6.6rem)] font-extrabold leading-[1.15] tracking-tight`}>
             <span className={accent}>AI/ML</span> &amp; Full-Stack
             <br />
             Development
           </motion.h1>
-          <motion.p variants={item} className={`${poppins.className} mt-6 text-[clamp(1.8rem,4.2vw,5rem)] font-bold leading-[1.2] tracking-tight`}>
+          <motion.p variants={item} className={`${poppins.className} mt-6 text-[clamp(1.9rem,4.35vw,5.1rem)] font-bold leading-[1.2] tracking-tight`}>
             Building <span className={accent}>Intelligent</span>
             <br />
             Software Solutions

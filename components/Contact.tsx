@@ -127,6 +127,9 @@ export default function Contact() {
           </ul>
         </motion.div>
       </section>
+      <footer className="border-t border-white/10 bg-[#0b0b1f] px-6 py-8 text-center text-sm text-slate-500">
+        © {new Date().getFullYear()} Randuni Moksha. All rights reserved.
+      </footer>
     </MotionConfig>
   );
 }
