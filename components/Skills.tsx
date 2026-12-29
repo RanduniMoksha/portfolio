@@ -5,24 +5,28 @@ import { section, Title } from "./ui";
 
 const skillCategories = [
   {
-    title: "Web Development",
-    skills: ["React", "Next.js", "TypeScript", "JavaScript", "Vue.js", "HTML5", "CSS3", "Tailwind CSS", "Vite"],
-  },
-  {
-    title: "Backend Development",
-    skills: ["Python", "FastAPI", "Laravel", "Spring Boot", "REST APIs", "JWT Authentication", "SQLAlchemy"],
+    title: "Programming Languages",
+    skills: ["Python", "Java", "JavaScript", "TypeScript", "Kotlin", "PHP", "SQL"],
   },
   {
     title: "AI & Machine Learning",
-    skills: ["Machine Learning", "Deep Learning", "Small Language Models", "LLMs", "TensorFlow", "Scikit-learn", "RAG", "Embeddings", "Hybrid Search"],
+    skills: ["TensorFlow", "Scikit-learn", "RAG", "LLM Integration", "Prompt Engineering", "Embeddings", "Model Evaluation"],
   },
   {
-    title: "Database & Search",
-    skills: ["PostgreSQL", "MySQL", "SQLite", "ChromaDB", "pgvector", "BM25", "SQL"],
+    title: "Backend Development",
+    skills: ["Python FastAPI", "Laravel", "REST APIs", "JWT Authentication", "Node.js", "Spring Boot"],
   },
   {
-    title: "Mobile & Tools",
-    skills: ["Kotlin", "Android", "Firebase", "Docker", "Git", "GitHub", "Postman"],
+    title: "Frontend Development",
+    skills: ["React.js", "Next.js", "Vite", "Tailwind CSS", "HTML5", "CSS3"],
+  },
+  {
+    title: "Databases & Data Engineering",
+    skills: ["PostgreSQL", "MySQL", "ChromaDB", "SQLite", "pgvector", "Pandas", "NumPy"],
+  },
+  {
+    title: "Tools & Deployment",
+    skills: ["Git & GitHub", "Docker", "Postman", "Vercel", "Render", "Hugging Face", "Ollama"],
   },
 ];
 
@@ -59,7 +63,7 @@ export default function SkillsSection() {
           <Title eyebrow="What I Work With" sub="Technologies I use to build web, mobile and AI solutions">My Skills</Title>
         </motion.div>
 
-        {/* Bento grid: the fifth card spans the full width */}
+        {/* Two-column grid: six cards in three rows */}
         <motion.div
           variants={gridVariants}
           initial="hidden"
@@ -72,7 +76,7 @@ export default function SkillsSection() {
               key={category.title}
               variants={cardVariants}
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              className="rounded-3xl bg-[#16152d] border border-white/10 p-7 md:last:col-span-2 transition-[border-color,box-shadow] duration-300 hover:border-violet-500/40 hover:shadow-[0_20px_50px_-20px_rgba(116,85,255,.5)]"
+              className="rounded-3xl bg-[#16152d] border border-white/10 p-7 transition-[border-color,box-shadow] duration-300 hover:border-violet-500/40 hover:shadow-[0_20px_50px_-20px_rgba(116,85,255,.5)]"
             >
               <h3 className="text-xl font-bold text-white mb-5">{category.title}</h3>
 
