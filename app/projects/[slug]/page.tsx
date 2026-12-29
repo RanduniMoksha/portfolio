@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Montserrat } from "next/font/google";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Code2 } from "lucide-react";
 import { projects } from "@/data/projects";
 import { primary } from "@/components/ui";
 import { Gallery } from "@/components/Projects";
@@ -40,6 +40,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const next = projects[(index + 1) % projects.length];
   const extra = extras[slug] ?? {};
   const list = extra.features;
+  const demo = p.demo && p.demo !== "#" ? p.demo : "";
   const video = youtubeId(extra.youtube);
   // only sections with content are shown, and they are numbered in order
   const showcases = [
@@ -64,13 +65,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     {tag}
                   </li>
                 ))}
+                {extra.team && <li className={chip}>{extra.team}</li>}
               </ul>
               <h1 className="mt-5 text-5xl font-extrabold tracking-tight md:text-7xl">{p.name}</h1>
               <p className="mt-3 text-xl font-medium text-violet-300">{p.sub}</p>
-              {(p.demo || video) && (
+              {(demo || video || extra.github) && (
                 <div className="mt-7 flex flex-wrap gap-4">
-                  {p.demo && <a href={p.demo} className={primary}>Live Demo</a>}
+                  {demo && <a href={demo} className={primary}>Live Demo</a>}
                   {video && <a href="#demo" className={primary}>Watch Demo</a>}
+                  {extra.github && (
+                    <a href={extra.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-violet-400/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-violet-500/15">
+                      <Code2 size={16} /> GitHub
+                    </a>
+                  )}
                 </div>
               )}
             </div>

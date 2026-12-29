@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import { projects } from "@/data/projects";
 import { extras } from "@/data/projectExtras";
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Play } from "lucide-react";
 import { section, Title } from "./ui";
 import SpotlightCard from "@/components/SpotlightCard";
 
@@ -66,7 +66,7 @@ export function Gallery({ name, media, autoPlay = true }: { name: string; media:
           <span className="h-2.5 w-2.5 rounded-full bg-violet-400/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
         </div>
-      <div className="relative aspect-[1920/950] overflow-hidden">
+      <div className="relative aspect-[16/9] overflow-hidden">
         {!active ? (
           <p className="flex h-full items-center justify-center text-sm text-slate-500">Screenshots coming soon</p>
         ) : (
@@ -75,7 +75,7 @@ export function Gallery({ name, media, autoPlay = true }: { name: string; media:
               {isVideo(active) ? (
                 <video src={active} controls playsInline className="h-full w-full object-contain" />
               ) : (
-                <Image src={active} alt={`${name} screenshot`} fill quality={90} sizes="(min-width: 768px) 60vw, 100vw" className="object-contain object-top" />
+                <Image src={active} alt={`${name} screenshot`} fill quality={90} sizes="(min-width: 768px) 60vw, 100vw" className="object-cover object-top" />
               )}
             </motion.div>
           </AnimatePresence>
@@ -135,10 +135,13 @@ export default function Projects() {
           // YouTube link from projectExtras, otherwise the .mp4 in media
           const video = extras[slug]?.youtube || p.media.find(isVideo);
 
+          const { team, github } = extras[slug] ?? {};
+          const demo = p.demo && p.demo !== "#" ? p.demo : "";
+
           return (
           <SpotlightCard key={p.name}>
             <article className="group/card relative rounded-[2rem] bg-gradient-to-br from-[#7455ff]/70 via-white/10 to-fuchsia-500/50 p-px transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-30px_rgba(116,85,255,.7)]">
-              <div className={`relative grid items-center gap-10 overflow-hidden rounded-[calc(2rem-1px)] bg-[#131228] p-6 md:p-10 ${i % 2 ? "lg:grid-cols-[1fr_1.6fr]" : "lg:grid-cols-[1.6fr_1fr]"}`}>
+              <div className={`relative grid items-center gap-10 overflow-hidden rounded-[calc(2rem-1px)] bg-[#131228] p-6 md:p-10 ${i % 2 ? "lg:grid-cols-[1fr_1.25fr]" : "lg:grid-cols-[1.25fr_1fr]"}`}>
                 <div aria-hidden="true" className={`absolute -top-32 h-72 w-72 rounded-full bg-[#7455ff]/20 blur-3xl transition group-hover/card:bg-[#7455ff]/30 ${i % 2 ? "-right-24" : "-left-24"}`} />
                 <div className={`relative min-w-0 ${i % 2 ? "lg:order-2" : ""}`}>
                   <Gallery name={p.name} media={p.media.filter((src) => !isVideo(src))} />
@@ -152,13 +155,14 @@ export default function Projects() {
                           {tag}
                         </li>
                       ))}
+                      {team && <li className="rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-3 py-1 text-xs font-medium text-fuchsia-200">{team}</li>}
                     </ul>
                     <span aria-hidden="true" className="text-5xl font-extrabold leading-none text-white/10">{String(i + 1).padStart(2, "0")}</span>
                   </div>
 
                   <h3 className="mt-3 text-4xl font-extrabold tracking-tight">{p.name}</h3>
                   <p className="mt-1 bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text font-semibold text-transparent">{p.sub}</p>
-                  <p className="mt-4 line-clamp-5 text-sm leading-7 text-slate-400">{p.text}</p>
+                  <p className="mt-4 line-clamp-4 text-sm leading-7 text-slate-400">{p.text}</p>
 
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {p.stack.split(",").map((t) => (
@@ -175,9 +179,14 @@ export default function Projects() {
                         <Play size={15} className="fill-current text-violet-300" /> Demo Video
                       </motion.a>
                     )}
-                    {p.demo && (
-                      <motion.a {...hover} href={p.demo} className={`${button} text-slate-300 hover:text-white`}>
+                    {demo && (
+                      <motion.a {...hover} href={demo} className={`${button} text-slate-300 hover:text-white`}>
                         Live Demo <ArrowUpRight size={16} />
+                      </motion.a>
+                    )}
+                    {github && (
+                      <motion.a {...hover} href={github} target="_blank" rel="noopener noreferrer" className={`${button} text-slate-300 hover:text-white`}>
+                        <Code2 size={16} /> GitHub
                       </motion.a>
                     )}
                   </div>
