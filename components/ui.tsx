@@ -2,7 +2,7 @@ export const card = "rounded-2xl bg-[#16152d]";
 export const primary = "rounded-full bg-[#7455ff] px-7 py-3 text-sm font-semibold transition hover:brightness-110";
 export const ghost = "rounded-full bg-[#2a2842] px-7 py-3 text-sm font-semibold transition hover:brightness-125";
 export const accent = "text-violet-400";
-export const section = "mx-auto max-w-6xl scroll-mt-20 px-6 py-16";
+export const section = "mx-auto max-w-6xl scroll-mt-20 px-6 py-16 max-md:scroll-mt-24 max-md:px-5";
 
 export function Pills({ items }: { items: string }) {
   return (

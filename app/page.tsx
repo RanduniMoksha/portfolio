@@ -1,5 +1,6 @@
 import { Montserrat } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import MobileNav from "@/components/MobileNav";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
@@ -15,16 +16,19 @@ const font = Montserrat({ subsets: ["latin"] });
 export default function Home() {
   return (
     <div className={`${font.className} min-h-screen bg-[#0b0b1f] text-white`}>
-      <style>{`html{scroll-behavior:smooth;font-size:110%}`}</style>
-      <Navbar />
-      <main>
-        <Reveal><Hero /></Reveal>
-        <Reveal><About /></Reveal>
-        <Reveal><Skills /></Reveal>
-        <Projects />
-        <Learning />
-        <Contact />
-      </main>
+      <MobileNav />
+      <div className="max-md:overflow-x-clip">
+        <style>{`html{scroll-behavior:smooth;font-size:110%}`}</style>
+        <Navbar />
+        <main>
+          <Reveal><Hero /></Reveal>
+          <Reveal><About /></Reveal>
+          <Reveal><Skills /></Reveal>
+          <Projects />
+          <Learning />
+          <Contact />
+        </main>
+      </div>
     </div>
   );
 }
