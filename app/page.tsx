@@ -10,6 +10,7 @@ import Contact from "@/components/Contact";
 
 import Reveal from "@/components/Reveal";
 import styles from "@/components/animations.module.css";
+import PortfolioChat from "@/components/PortfolioChat";
 
 const font = Montserrat({ subsets: ["latin"] });
 
@@ -29,6 +30,7 @@ export default function Home() {
           <Contact />
         </main>
       </div>
+      <PortfolioChat />
     </div>
   );
 }

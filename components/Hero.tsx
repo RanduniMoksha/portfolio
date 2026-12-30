@@ -2,15 +2,15 @@
 
 import Image from "next/image";
 import { Poppins } from "next/font/google";
-import { accent } from "./ui";
 import { ArrowRight, Download } from "lucide-react";
 import { MotionConfig, motion, useReducedMotion, type Variants } from "motion/react";
+import type { ReactNode } from "react";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["700", "800"] });
 
 const container: Variants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.14, delayChildren: 0.1 } },
+  visible: { transition: { staggerChildren: 0.14, delayChildren: 0.38 } },
 };
 
 const item: Variants = {
@@ -24,9 +24,39 @@ const press = {
   transition: { type: "spring", stiffness: 350, damping: 20 },
 } as const;
 
-export default function Hero() {
-  const prefersReducedMotion = useReducedMotion();
+// One headline line that slides up from behind a mask.
+function Line({ order, children }: { order: number; children: ReactNode }) {
+  return (
+    <span className="-mb-[0.1em] block overflow-hidden pb-[0.1em]">
+      <motion.span
+        initial={{ y: "105%", opacity: 0 }}
+        animate={{ y: "0%", opacity: 1 }}
+        transition={{ duration: 0.65, delay: 0.1 + order * 0.12, ease: [0.22, 1, 0.36, 1] }}
+        className="block"
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+}
 
+// Keyword with a looping purple gradient.
+function Shimmer({ children }: { children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.span
+      animate={reduceMotion ? undefined : { backgroundPosition: ["0% 50%", "200% 50%"] }}
+      transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
+      style={{ backgroundSize: "200% auto" }}
+      className="inline-block bg-gradient-to-r from-[#a78bfa] via-[#c4b5fd] to-[#a78bfa] bg-clip-text text-transparent"
+    >
+      {children}
+    </motion.span>
+  );
+}
+
+export default function Hero() {
   return (
     <MotionConfig reducedMotion="user">
     <section id="home" className="scroll-mt-20 max-md:scroll-mt-24">
@@ -35,21 +65,23 @@ export default function Hero() {
 
         {/* heading and buttons */}
         <motion.div variants={container} initial="hidden" animate="visible" className="relative z-10 px-6 py-12 max-md:w-full max-md:px-0 max-md:py-0 max-md:text-center md:pl-[8%]">
-          <motion.h1 variants={item} className={`${poppins.className} text-[clamp(2.5rem,5.55vw,6.6rem)] font-extrabold leading-[1.15] tracking-tight max-md:text-[46px] max-md:leading-tight max-md:text-white max-md:text-balance`}>
-            <span className={`${accent} max-md:text-[#b7a4ff]`}>AI/ML</span> &amp; <span className="max-md:whitespace-nowrap">Full-Stack</span>
-            <br />
-            Development
-          </motion.h1>
-          <motion.p variants={item} className={`${poppins.className} mt-6 text-[clamp(1.9rem,4.35vw,5.1rem)] font-bold leading-[1.2] tracking-tight max-md:mt-3 max-md:text-3xl max-md:font-medium max-md:leading-snug max-md:text-white max-md:text-balance`}>
-            Building <span className={`${accent} max-md:text-[#b7a4ff]`}>Intelligent</span>
-            <br />
-            Software Solutions
-          </motion.p>
+          <h1 className={`${poppins.className} text-[clamp(2.5rem,5.55vw,6.6rem)] font-extrabold leading-[1.15] tracking-tight max-md:text-[46px] max-md:leading-tight max-md:text-white max-md:text-balance`}>
+            <Line order={0}>
+              <Shimmer>AI/ML</Shimmer> &amp; <span className="max-md:whitespace-nowrap">Full-Stack</span>
+            </Line>
+            <Line order={1}>Development</Line>
+          </h1>
+          <p className={`${poppins.className} mt-6 text-[clamp(1.9rem,4.35vw,5.1rem)] font-bold leading-[1.2] tracking-tight max-md:mt-3 max-md:text-3xl max-md:font-medium max-md:leading-snug max-md:text-white max-md:text-balance`}>
+            <Line order={2}>
+              Building <Shimmer>Intelligent</Shimmer>
+            </Line>
+            <Line order={3}>Software Solutions</Line>
+          </p>
           <motion.div variants={item} className="mt-10 flex flex-wrap items-center gap-4 max-md:mt-6 max-md:w-full max-md:flex-col max-md:flex-nowrap max-md:justify-center max-md:gap-3">
             <motion.a
               {...press}
               href="#contact"
-              className="group inline-flex h-14 min-w-44 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#8a6bff] to-[#6d4aff] px-8 text-sm font-semibold text-white shadow-[0_10px_30px_-8px_rgba(116,85,255,.7)] ring-1 ring-inset ring-white/20 transition-[box-shadow,background-color,border-color] duration-200 hover:shadow-[0_16px_36px_-8px_rgba(116,85,255,.85)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400 max-md:h-14 max-md:w-full max-md:max-w-[280px] max-md:min-w-0 max-md:flex-none max-md:justify-center max-md:text-base"
+              className="group inline-flex h-14 min-w-44 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#7c3aed] to-[#6d28d9] px-8 text-sm font-semibold text-white shadow-[0_10px_30px_-8px_rgba(124,58,237,.7)] ring-1 ring-inset ring-white/20 transition-[box-shadow,background-color,border-color] duration-200 hover:shadow-[0_16px_36px_-8px_rgba(124,58,237,.85)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400 max-md:h-14 max-md:w-full max-md:max-w-[280px] max-md:min-w-0 max-md:flex-none max-md:justify-center max-md:text-base"
             >
               Hire me
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
